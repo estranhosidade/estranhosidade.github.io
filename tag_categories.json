@@ -1,5 +1,7 @@
 {
     "tags": {
+        "humor-negro": "Humor Negro",
+        "judeus": "Judeus",
         "anime": "Anime",
         "los-hermanos": "Los Hermanos",
         "yu-yu-hakusho": "Yu Yu Hakusho",
@@ -184,15 +186,11 @@
         "gravadoras": "Gravadoras",
         "first-communion": "First Communion",
         "avioes-e-musicas": "Aviões e Músicas",
-        "feminization": "Feminization",
-        "bitcoin": "Bitcoin",
-        "economia": "Economia",
-        "ouro": "Ouro",
-        "zumbi-filosofico": "Zumbi Filosófico"
+        "feminization": "Feminization"
     },
     "cats": {
-        "ai-music": "AI Music",
         "diario": "Diário",
+        "ai-music": "AI Music",
         "autoria-de-outros": "Autoria de Outros",
         "citacoes": "Citações",
         "documentarios-filmes-series": "Documentários & Filmes & Series",
@@ -225,6 +223,21 @@
         "link": "Link"
     },
     "posts": [
+        {
+            "id": 42015,
+            "title": "Diário: 22/11/2026",
+            "date": "2026-11-22",
+            "url": "reader.html#2026-11-22-diario-22-11-2026.html",
+            "tags": [
+                "humor-negro",
+                "judeus"
+            ],
+            "cats": [
+                "diario"
+            ],
+            "month": "2026-11",
+            "format": "aside"
+        },
         {
             "id": 41979,
             "title": "Los Hermanos (AI Cover, Yu Yu Hakusho) – A Carta",
@@ -1609,93 +1622,6 @@
             ],
             "cats": [
                 "diario"
-            ],
-            "month": "2026-08",
-            "format": "aside"
-        },
-        {
-            "id": 40484,
-            "title": "Diário: 21/08/2026",
-            "date": "2026-08-21",
-            "url": "reader.html#2026-08-21-diario-21-08-2026.html",
-            "tags": [
-                "white-tights"
-            ],
-            "cats": [
-                "art-work",
-                "direcao-de-arte-ia",
-                "imagens"
-            ],
-            "month": "2026-08",
-            "format": "aside"
-        },
-        {
-            "id": 40378,
-            "title": "Diário: 19/08/2026",
-            "date": "2026-08-19",
-            "url": "reader.html#2026-08-19-diario-19-08-2026.html",
-            "tags": [
-                "death",
-                "fim",
-                "morte"
-            ],
-            "cats": [
-                "ai-music",
-                "art-work",
-                "direcao-de-arte-ia",
-                "imagens"
-            ],
-            "month": "2026-08",
-            "format": "aside"
-        },
-        {
-            "id": 39845,
-            "title": "O Dinheiro e a Abstração",
-            "date": "2026-08-19",
-            "url": "reader.html#2026-08-19-o-dinheiro-e-a-abstracao.html",
-            "tags": [
-                "bitcoin",
-                "dinheiro",
-                "economia",
-                "ouro"
-            ],
-            "cats": [
-                "art-work",
-                "textos"
-            ],
-            "month": "2026-08",
-            "format": "standard"
-        },
-        {
-            "id": 40363,
-            "title": "Diário: 18/08/2026 – How Men and Women Should Be Dressed",
-            "date": "2026-08-18",
-            "url": "reader.html#2026-08-18-diario-18-08-2026-how-men-and-women-should-be-dressed.html",
-            "tags": [
-                "abdl",
-                "feminization",
-                "tights"
-            ],
-            "cats": [
-                "direcao-de-arte-ia",
-                "imagens"
-            ],
-            "month": "2026-08",
-            "format": "aside"
-        },
-        {
-            "id": 40360,
-            "title": "O Terapeuta Robô",
-            "date": "2026-08-17",
-            "url": "reader.html#2026-08-17-o-terapeuta-robo.html",
-            "tags": [
-                "comics",
-                "stonetoss",
-                "zumbi-filosofico"
-            ],
-            "cats": [
-                "direcao-de-arte-ia",
-                "imagens"
             ],
             "month": "2026-08",
             "format": "aside"
