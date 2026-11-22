@@ -124,25 +124,6 @@
                 ],
                 "month": "2026-08",
                 "format": ""
-            },
-            {
-                "id": 40378,
-                "title": "Diário: 19/08/2026",
-                "date": "2026-08-19",
-                "url": "reader.html#2026-08-19-diario-19-08-2026.html",
-                "tags": [
-                    "death",
-                    "fim",
-                    "morte"
-                ],
-                "cats": [
-                    "ai-music",
-                    "art-work",
-                    "direcao-de-arte-ia",
-                    "imagens"
-                ],
-                "month": "2026-08",
-                "format": "aside"
             }
         ]
     }

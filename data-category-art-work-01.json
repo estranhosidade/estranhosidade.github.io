@@ -40,59 +40,6 @@
                 ],
                 "month": "2026-09",
                 "format": "aside"
-            },
-            {
-                "id": 40484,
-                "title": "Diário: 21/08/2026",
-                "date": "2026-08-21",
-                "url": "reader.html#2026-08-21-diario-21-08-2026.html",
-                "tags": [
-                    "white-tights"
-                ],
-                "cats": [
-                    "art-work",
-                    "direcao-de-arte-ia",
-                    "imagens"
-                ],
-                "month": "2026-08",
-                "format": "aside"
-            },
-            {
-                "id": 40378,
-                "title": "Diário: 19/08/2026",
-                "date": "2026-08-19",
-                "url": "reader.html#2026-08-19-diario-19-08-2026.html",
-                "tags": [
-                    "death",
-                    "fim",
-                    "morte"
-                ],
-                "cats": [
-                    "ai-music",
-                    "art-work",
-                    "direcao-de-arte-ia",
-                    "imagens"
-                ],
-                "month": "2026-08",
-                "format": "aside"
-            },
-            {
-                "id": 39845,
-                "title": "O Dinheiro e a Abstração",
-                "date": "2026-08-19",
-                "url": "reader.html#2026-08-19-o-dinheiro-e-a-abstracao.html",
-                "tags": [
-                    "bitcoin",
-                    "dinheiro",
-                    "economia",
-                    "ouro"
-                ],
-                "cats": [
-                    "art-work",
-                    "textos"
-                ],
-                "month": "2026-08",
-                "format": ""
             }
         ]
     }

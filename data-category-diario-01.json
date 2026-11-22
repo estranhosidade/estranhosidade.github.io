@@ -7,6 +7,21 @@
     "posts": {
         "diario": [
             {
+                "id": 42015,
+                "title": "Diário: 22/11/2026",
+                "date": "2026-11-22",
+                "url": "reader.html#2026-11-22-diario-22-11-2026.html",
+                "tags": [
+                    "humor-negro",
+                    "judeus"
+                ],
+                "cats": [
+                    "diario"
+                ],
+                "month": "2026-11",
+                "format": "aside"
+            },
+            {
                 "id": 41979,
                 "title": "Los Hermanos (AI Cover, Yu Yu Hakusho) – A Carta",
                 "date": "2026-11-16",

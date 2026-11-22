@@ -29,11 +29,12 @@
         "2026-09": "setembro 2026",
         "2026-08": "agosto 2026"
     },
-    "totalPosts": 86,
+    "totalPosts": 82,
     "firstChunk": "data-mounth-2026-11_01.json",
     "searchIndex": "search-index.json",
     "rss": "rss.xml",
     "posts": {
+        "2026-11-22-diario-22-11-2026.html": "data-mounth-2026-11_01.json",
         "2026-11-16-los-hermanos-ai-cover-yu-yu-hakusho-a-carta.html": "data-mounth-2026-11_01.json",
         "2026-11-15-diario-15-11-2026.html": "data-mounth-2026-11_01.json",
         "2026-11-13-diario-13-11-2026.html": "data-mounth-2026-11_01.json",
@@ -114,11 +115,6 @@
         "2026-08-25-diario-25-08-2026-2.html": "data-mounth-2026-08_01.json",
         "2026-08-24-diario-24-08-2026.html": "data-mounth-2026-08_01.json",
         "2026-08-23-diario-23-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-22-diario-22-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-21-diario-21-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-19-diario-19-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-19-o-dinheiro-e-a-abstracao.html": "data-mounth-2026-08_01.json",
-        "2026-08-18-diario-18-08-2026-how-men-and-women-should-be-dressed.html": "data-mounth-2026-08_01.json",
-        "2026-08-17-o-terapeuta-robo.html": "data-mounth-2026-08_01.json"
+        "2026-08-22-diario-22-08-2026.html": "data-mounth-2026-08_01.json"
     }
 }
