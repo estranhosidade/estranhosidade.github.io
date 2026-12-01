@@ -209,6 +209,7 @@ Text Domain: twentyfourteen
   --visited-color-search: #24890d;
   --url-color-search: #004cdc;
   --border-color-search: #202020;
+  --border-table: #404040;
 
 }
 
@@ -276,10 +277,9 @@ Text Domain: twentyfourteen
   --media-max-height: 300px;
   --video-max-height: 415px;
   --widget-h1-color: #38ff00;
+  --border-table: #00d58e;
  }
-}
 
-@media (prefers-color-scheme: dark) {
  .textwidget :is(h1, h1 a) {
   color: #38ff00 !important;
  }
@@ -576,7 +576,7 @@ textarea {
  width: 100%;
 }
 
-:is(table, th, td) { border: 1px solid var(--border-light); }
+:is(table, th, td) { border: 1px solid var(--border-table); }
 
 table {
  border-collapse: separate;
@@ -3839,6 +3839,11 @@ video {
     margin-right: auto !important;
     border-radius: 10px !important;
     border: var(--media-border) !important;
+}
+
+/* Standalone videos need bottom spacing because they have no paragraph margin. */
+.site-content .entry-content:has(> video:only-child) {
+    padding-bottom: var(--space-base) !important;
 }
 
 /* Keep the shortcode wrapper from stretching beyond the video's max width,

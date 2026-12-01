@@ -1,6 +1,6 @@
 {
     "version": "2.14.0",
-    "chunkCount": 4,
+    "chunkCount": 3,
     "chunks": [
         {
             "file": "data-mounth-2026-11_01.json",
@@ -16,24 +16,21 @@
             "file": "data-mounth-2026-09_01.json",
             "month": "2026-09",
             "label": "setembro 2026"
-        },
-        {
-            "file": "data-mounth-2026-08_01.json",
-            "month": "2026-08",
-            "label": "agosto 2026"
         }
     ],
     "months": {
         "2026-11": "novembro 2026",
         "2026-10": "outubro 2026",
-        "2026-09": "setembro 2026",
-        "2026-08": "agosto 2026"
+        "2026-09": "setembro 2026"
     },
-    "totalPosts": 82,
+    "totalPosts": 70,
     "firstChunk": "data-mounth-2026-11_01.json",
     "searchIndex": "search-index.json",
     "rss": "rss.xml",
     "posts": {
+        "2026-11-30-diario-30-11-2026.html": "data-mounth-2026-11_01.json",
+        "2026-11-26-o-imperio-de-ruinas.html": "data-mounth-2026-11_01.json",
+        "2026-11-25-diario-25-11-2026.html": "data-mounth-2026-11_01.json",
         "2026-11-22-diario-22-11-2026.html": "data-mounth-2026-11_01.json",
         "2026-11-16-los-hermanos-ai-cover-yu-yu-hakusho-a-carta.html": "data-mounth-2026-11_01.json",
         "2026-11-15-diario-15-11-2026.html": "data-mounth-2026-11_01.json",
@@ -100,21 +97,6 @@
         "2026-09-05-within-the-three-and-a-half-pounds-of-tissue-between-our-ears.html": "data-mounth-2026-09_01.json",
         "2026-09-03-diario-03-09-2026.html": "data-mounth-2026-09_01.json",
         "2026-09-01-mudamos-de-endereco.html": "data-mounth-2026-09_01.json",
-        "2026-09-01-information-feudalism-who-owns-the-knowledge-economy.html": "data-mounth-2026-09_01.json",
-        "2026-08-31-diario-31-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-31-diario-31-08-2026-wedding-dress.html": "data-mounth-2026-08_01.json",
-        "2026-08-30-lito-sousa-por-que-pressao-nas-redes-nao-pode-mudar-regras-de-estudos.html": "data-mounth-2026-08_01.json",
-        "2026-08-29-diario-29-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-28-diario-28-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-27-be-my-20-year-old-baby-girl.html": "data-mounth-2026-08_01.json",
-        "2026-08-27-diario-27-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-26-diario-26-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-25-youtube-netflix-cinema-e-a-lei-da-exclusividade.html": "data-mounth-2026-08_01.json",
-        "2026-08-25-diario-25-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-25-esse-ano-ta-parecendo-um-filme-de-terror.html": "data-mounth-2026-08_01.json",
-        "2026-08-25-diario-25-08-2026-2.html": "data-mounth-2026-08_01.json",
-        "2026-08-24-diario-24-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-23-diario-23-08-2026.html": "data-mounth-2026-08_01.json",
-        "2026-08-22-diario-22-08-2026.html": "data-mounth-2026-08_01.json"
+        "2026-09-01-information-feudalism-who-owns-the-knowledge-economy.html": "data-mounth-2026-09_01.json"
     }
 }
