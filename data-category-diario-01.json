@@ -7,6 +7,44 @@
     "posts": {
         "diario": [
             {
+                "id": 41911,
+                "title": "Diário: 30/11/2026",
+                "date": "2026-11-30",
+                "url": "reader.html#2026-11-30-diario-30-11-2026.html",
+                "tags": [
+                    "blog",
+                    "dinheiro",
+                    "emulacao",
+                    "engenharia-reversa",
+                    "familia",
+                    "genero",
+                    "morte",
+                    "tempo"
+                ],
+                "cats": [
+                    "diario"
+                ],
+                "month": "2026-11",
+                "format": "aside"
+            },
+            {
+                "id": 42034,
+                "title": "Diário: 25/11/2026",
+                "date": "2026-11-25",
+                "url": "reader.html#2026-11-25-diario-25-11-2026.html",
+                "tags": [
+                    "capitalismo",
+                    "dinheiro",
+                    "games",
+                    "gta"
+                ],
+                "cats": [
+                    "diario"
+                ],
+                "month": "2026-11",
+                "format": "aside"
+            },
+            {
                 "id": 42015,
                 "title": "Diário: 22/11/2026",
                 "date": "2026-11-22",
@@ -466,104 +504,6 @@
                     "diario"
                 ],
                 "month": "2026-09",
-                "format": "aside"
-            },
-            {
-                "id": 40655,
-                "title": "Lito Sousa: por que pressão nas redes não pode mudar regras de estudos",
-                "date": "2026-08-30",
-                "url": "reader.html#2026-08-30-lito-sousa-por-que-pressao-nas-redes-nao-pode-mudar-regras-de-estudos.html",
-                "tags": [
-                    "ciencia",
-                    "dinheiro",
-                    "influencia",
-                    "poder"
-                ],
-                "cats": [
-                    "diario"
-                ],
-                "month": "2026-08",
-                "format": "link"
-            },
-            {
-                "id": 40578,
-                "title": "Diário: 26/08/2026",
-                "date": "2026-08-26",
-                "url": "reader.html#2026-08-26-diario-26-08-2026.html",
-                "tags": [
-                    "doenca",
-                    "fator-merda",
-                    "luto",
-                    "morte"
-                ],
-                "cats": [
-                    "diario"
-                ],
-                "month": "2026-08",
-                "format": "aside"
-            },
-            {
-                "id": 40549,
-                "title": "Diário: 25/08/2026",
-                "date": "2026-08-25",
-                "url": "reader.html#2026-08-25-diario-25-08-2026.html",
-                "tags": [
-                    "abdl",
-                    "cute"
-                ],
-                "cats": [
-                    "diario"
-                ],
-                "month": "2026-08",
-                "format": "aside"
-            },
-            {
-                "id": 40676,
-                "title": "Diário: 25/08/2026",
-                "date": "2026-08-25",
-                "url": "reader.html#2026-08-25-diario-25-08-2026-2.html",
-                "tags": [
-                    "abdl",
-                    "first-communion",
-                    "tights"
-                ],
-                "cats": [
-                    "diario",
-                    "direcao-de-arte-ia"
-                ],
-                "month": "2026-08",
-                "format": "aside"
-            },
-            {
-                "id": 40490,
-                "title": "Diário: 23/08/2026",
-                "date": "2026-08-23",
-                "url": "reader.html#2026-08-23-diario-23-08-2026.html",
-                "tags": [
-                    "avioes-e-musicas",
-                    "doenca"
-                ],
-                "cats": [
-                    "diario",
-                    "direcao-de-arte-ia"
-                ],
-                "month": "2026-08",
-                "format": "aside"
-            },
-            {
-                "id": 40464,
-                "title": "Diário: 22/08/2026",
-                "date": "2026-08-22",
-                "url": "reader.html#2026-08-22-diario-22-08-2026.html",
-                "tags": [
-                    "feminization",
-                    "role-swap",
-                    "white-tights"
-                ],
-                "cats": [
-                    "diario"
-                ],
-                "month": "2026-08",
                 "format": "aside"
             }
         ]
