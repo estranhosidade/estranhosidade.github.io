@@ -39,6 +39,7 @@ var state = {
 	shown      : 0,
 	total      : 0,
 	loading    : false,
+	token      : 0,       /* invalidates in-flight work after a month change */
 	sentinel   : null,
 	lastMonth  : null     /* month key of the last inserted header */
 };
@@ -68,28 +69,65 @@ function monthHeader(month,label){
 /* The archives widget links months as /2026/08/ -> month.html#2026-08.
    A hash names the month the visitor clicked; keep everything NEWER than
    it out of the feed so scrolling keeps loading backwards (older). */
-function resolveStart(){
+function requestedMonth(){
 	var h=(window.location.hash||'').replace(/^#/,'');
+	try{ h=decodeURIComponent(h); }catch(e){}
+	h=String(h||'').trim();
+	var m=h.match(/^(\d{4})-(\d{1,2})$/);
+	if(!m) return '';
+	var month=parseInt(m[2],10);
+	if(month<1||month>12) return '';
+	return m[1]+'-'+(month<10?'0':'')+month;
+}
+
+/* Older manifests stored chunk filenames as strings and omitted their month
+   metadata. Recover the YYYY-MM key from both the current and legacy names. */
+function monthFromChunkFile(file){
+	var m=String(file||'').match(/^data-(?:mounth-)?(\d{4}-\d{2})(?:_|\.|$)/i);
+	return m?m[1]:'';
+}
+
+function resolveStart(){
+	var h=requestedMonth();
 	if(!h) return 0;
 	for(var i=0;i<state.chunks.length;i++){
 		if(state.chunks[i]&&state.chunks[i].month===h) return i;
 	}
-	return 0;
+	/* Do not silently show the newest month when the requested month was not
+	   exported. A valid month hash must resolve exactly or show an explanation. */
+	return -1;
 }
 
 /* month.html no longer ships a static archive heading — the month label
    lives in the feed's .month-header divs. Only the document title still
    needs updating when the visitor jumps to a month via the hash. */
 function updateHeading(){
-	var h=(window.location.hash||'').replace(/^#/,'');
-	if(!h) return;
+	var h=requestedMonth();
+	if(!h){
+		if(cfg.siteTitle) document.title=cfg.siteTitle;
+		return;
+	}
 	for(var i=0;i<state.chunks.length;i++){
 		var c=state.chunks[i];
 		if(c&&c.month===h&&c.label){
 			if(cfg.siteTitle) document.title=c.label+' – '+cfg.siteTitle;
-			break;
+			return;
 		}
 	}
+	if(cfg.siteTitle) document.title=(cfg.monthUnavailableTitle||'Month unavailable')+' – '+cfg.siteTitle;
+}
+
+function showMonthUnavailable(){
+	var message=cfg.monthUnavailable||'Month %s is not included in this export. Choose “All posts (full rebuild)” to include older months.';
+	var back=cfg.monthUnavailableBack||'View the latest posts';
+	message=message.replace('%s',requestedMonth()||'');
+	/* Use insertHtml so the persistent sentinel stays attached; replacing
+	   feed.innerHTML here would detach it and break the next hashchange. */
+	insertHtml('<article class=\"post hentry\"><div class=\"entry-content\">'
+		+'<p style=\"margin:0;padding:30px 0 12px;color:#888;font-style:italic;\">'+escHtml(message)+'</p>'
+		+'<p><a href=\"index.html\">'+escHtml(back)+'</a></p>'
+		+'</div></article>');
+	if(cfg.siteTitle) document.title=(cfg.monthUnavailableTitle||'Month unavailable')+' – '+cfg.siteTitle;
 }
 
 /* Rebuilds the feed from scratch — used on hashchange so clicking a new
@@ -97,15 +135,25 @@ function updateHeading(){
    with the infinite scroll continuing backwards from that new point. */
 function restart(){
 	if(!state.sentinel) return;
+	/* Invalidate any previous fetch/pump before resetting shared state. Without
+	   this token, a slow response from the old month could append into the new
+	   month's queue after a quick hash change. */
+	state.token++;
+	var token=state.token;
+	if(scrollDwellTimer){ clearTimeout(scrollDwellTimer); scrollDwellTimer=null; }
 	while(feed.firstChild&&feed.firstChild!==state.sentinel){
 		feed.removeChild(feed.firstChild);
 	}
 	state.queue=[]; state.shown=0; state.next=0;
 	state.lastMonth=null; state.loading=false;
 	state.startIdx=resolveStart();
-	state.next=state.startIdx;
 	updateHeading();
-	pump();
+	if(state.startIdx<0){
+		showMonthUnavailable();
+		return;
+	}
+	state.next=state.startIdx;
+	pump(token);
 }
 
 function ensureSentinel(){
@@ -133,18 +181,20 @@ function hasMore(){
  * queue. A chunk is consumed even when it holds far more posts than
  * one page - the remainder simply waits in state.queue.
  */
-function fetchChunk(){
-	if(state.next>=state.chunks.length) return Promise.resolve(false);
+function fetchChunk(token){
+	if(token!==state.token||state.next>=state.chunks.length) return Promise.resolve(false);
 	var idx=state.next++;
 	var meta=state.chunks[idx]||{};
 	var p=(idx===0&&window.WPX_FIRST_CHUNK)
 		? Promise.resolve(window.WPX_FIRST_CHUNK)
 		: loadJson(meta.file);
 	return p.then(function(json){
+		if(token!==state.token) return false;
 		var posts=(json&&json.posts)||[];
 		for(var i=0;i<posts.length;i++) state.queue.push(posts[i]);
 		return posts.length>0;
 	}).catch(function(e){
+		if(token!==state.token) return false;
 		state.next=idx; /* allow a retry on next scroll */
 		throw e;
 	});
@@ -155,13 +205,14 @@ function fetchChunk(){
  * further chunks when the queue runs dry. This keeps "posts loaded"
  * (JSON chunks) decoupled from "posts shown" (batches of 10).
  */
-function pump(){
-	if(state.loading||!hasMore()) return Promise.resolve();
+function pump(token){
+	token=(typeof token==='number')?token:state.token;
+	if(token!==state.token||state.loading||!hasMore()) return Promise.resolve();
 	state.loading=true;
 	var target=state.shown+PAGE_SIZE;
 
 	function step(){
-		if(state.shown>=target) return;
+		if(token!==state.token||state.shown>=target) return;
 		if(state.queue.length){
 			var p=state.queue.shift();
 			var mk=String(p.dateYmd||p.date||'').slice(0,7);
@@ -174,17 +225,17 @@ function pump(){
 			state.shown++;
 			return step();
 		}
-		return fetchChunk().then(function(gotAny){
+		return fetchChunk(token).then(function(gotAny){
+			if(token!==state.token) return;
 			if(gotAny) return step();
 		});
 	}
 
 	return Promise.resolve()
 		.then(step)
-		.catch(function(e){ console.warn(e); })
+		.catch(function(e){ if(token===state.token) console.warn(e); })
 		.then(function(){
-			state.loading=false;
-			
+			if(token===state.token) state.loading=false;
 		});
 }
 
@@ -228,9 +279,11 @@ function boot(){
 		/* Normalise chunk entries: new manifests carry {file,month,label}
 		   objects; a cached older one may only have plain file names. */
 		state.chunks=(m.chunks||[]).map(function(c){
-			return (typeof c==='string')
-				? {file:c, month:'', label:''}
-				: {file:c&&c.file||'', month:c&&c.month||'', label:c&&(c.label||c.month)||''};
+			var file=(typeof c==='string')?c:(c&&c.file||'');
+			var month=(typeof c==='string')?'':(c&&c.month||'');
+			month=month||monthFromChunkFile(file);
+			var label=(typeof c==='string')?month:(c&&(c.label||c.month)||month);
+			return {file:file,month:month,label:label};
 		});
 		state.total=m.totalPosts||0;
 		var i;
@@ -239,10 +292,7 @@ function boot(){
 			if(c&&c.month) monthLabels[c.month]=c.label||c.month;
 		}
 		ensureSentinel();
-		state.startIdx=resolveStart();   /* clicked month (#YYYY-MM) */
-		state.next=state.startIdx;       /* newer months stay unloaded */
-		updateHeading();
-		pump(); /* first batch of PAGE_SIZE posts */
+		restart(); /* resolves the initial #YYYY-MM exactly like later hash changes */
 		window.addEventListener('scroll',onScroll,{passive:true});
 		window.addEventListener('resize',onScroll,{passive:true});
 		window.addEventListener('hashchange',function(){
