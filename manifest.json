@@ -1,7 +1,12 @@
 {
     "version": "2.14.4",
-    "chunkCount": 156,
+    "chunkCount": 157,
     "chunks": [
+        {
+            "file": "data-mounth-2026-12_01.json",
+            "month": "2026-12",
+            "label": "dezembro 2026"
+        },
         {
             "file": "data-mounth-2026-11_01.json",
             "month": "2026-11",
@@ -784,6 +789,7 @@
         }
     ],
     "months": {
+        "2026-12": "dezembro 2026",
         "2026-11": "novembro 2026",
         "2026-10": "outubro 2026",
         "2026-09": "setembro 2026",
@@ -940,11 +946,12 @@
         "2013-08": "agosto 2013",
         "2013-07": "julho 2013"
     },
-    "totalPosts": 2666,
-    "firstChunk": "data-mounth-2026-11_01.json",
+    "totalPosts": 2667,
+    "firstChunk": "data-mounth-2026-12_01.json",
     "searchIndex": "search-index.json",
     "rss": "rss.xml",
     "posts": {
+        "2026-12-03-autodeclaracao-de-genero-tse-decide-que-registro-pode-ser-contestado.html": "data-mounth-2026-12_01.json",
         "2026-11-30-diario-30-11-2026.html": "data-mounth-2026-11_01.json",
         "2026-11-26-o-imperio-de-ruinas.html": "data-mounth-2026-11_01.json",
         "2026-11-25-diario-25-11-2026.html": "data-mounth-2026-11_01.json",
